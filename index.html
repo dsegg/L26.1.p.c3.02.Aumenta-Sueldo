@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aumento de Sueldo</title>
+</head>
+<body>
+    <h1>Gestión de Aumentos de Sueldo</h1>
+    <div>
+        <table>
+            <tr>
+                <td>
+                <button id="body_btNuevoEmpleado">Agregar Empleado</button>
+                </td>
+            </tr>
+        </table>
+        <br>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Cédula</th>
+                    <th>Tipo Empleado</th>
+                    <th>Sueldo Actual</th>
+                    <th>Monto Aumento</th>
+                    <th>Nuevo Sueldo</th>
+                </tr>
+            </thead>
+            <tbody id="body_empleados"></tbody>
+        </table>
+        <br>
+
+        <label id="body_lblCantRegistrados"></label>
+        <br>
+        <label id="body_lblCedUltimoEmpleado"></label>
+        <br>
+        <label id="body_lblMayorAumento"></label>
+        <br>
+        <label id="body_lblMetodosUsados"></label>
+    </div>
+
+    <div id="empleado" hidden>
+        <table>
+            <tr>
+                <td colspan="2" align="center">
+                    <strong>Datos del Empleado</strong>
+                </td>
+            </tr>
+            <tr>
+                <td>Cédula:</td>
+                <td>
+                    <input type="text" id="empleado_inCedula">
+                </td>
+            </tr>
+            <tr>
+                <td>Tipo de Empleado:</td>
+                <td>
+                    <select id="empleado_inTipoEmpleado">
+                        <option value="O">Obrero</option>
+                        <option value="A">Administrativo</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Sueldo Actual ($):</td>
+                <td>
+                    <input type="number" id="empleado_inSueldoActual" step="0.01">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <button id="empleado_btAceptar">Aceptar</button>
+                    <button id="empleado_btCancelar">Cancelar</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <script type="module">
+        import Cl_cEmpresa from "./dist/controllers/Cl_cEmpresa.js";
+        import Cl_cEmpleado from "./dist/controllers/Cl_cEmpleado.js";
+
+
+        import Cl_vEmpresa from "./dist/views/Cl_vEmpresa.js";
+        import Cl_vEmpleado from "./dist/views/Cl_vEmpleado.js";
+
+    
+        const vEmpresa = new Cl_vEmpresa();
+        const vEmpleado = new Cl_vEmpleado();
+
+        const cEmpleado = new Cl_cEmpleado(vEmpleado);
+        new Cl_cEmpresa(vEmpresa, cEmpleado);
+    </script>
+</body>
+</html>
